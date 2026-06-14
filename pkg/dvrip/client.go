@@ -223,7 +223,8 @@ func (c *Client) ReadJSON() (res Response, err error) {
 	}
 
 	res = Response{}
-	if err = json.Unmarshal(b[:len(b)-2], &res); err != nil {
+	b = bytes.TrimRight(b, "\x00\n")
+	if err = json.Unmarshal(b, &res); err != nil {
 		return
 	}
 
